@@ -7,6 +7,7 @@
 
 import Foundation
 import XCTest
+@testable import English_Quiz
 
 final class VocabularyFixtureTests: XCTestCase {
 
@@ -41,5 +42,13 @@ final class VocabularyFixtureTests: XCTestCase {
 
         // 6. Kiểm tra nội dung có cú pháp JSON hợp lệ.
         _ = try JSONSerialization.jsonObject(with: data)
+        
+        let payload = try JSONDecoder().decode(
+            VocabularyPayload.self,
+            from: data
+        )
+
+        XCTAssertEqual(payload.topics.count, 5)
+        XCTAssertEqual(payload.words.count, 40)
     }
 }
