@@ -1,0 +1,305 @@
+{
+  "topics": [
+    {
+      "id": "school",
+      "name": "School"
+    },
+    {
+      "id": "food",
+      "name": "Food"
+    },
+    {
+      "id": "travel",
+      "name": "Travel"
+    },
+    {
+      "id": "weather",
+      "name": "Weather"
+    },
+    {
+      "id": "sports",
+      "name": "Sports"
+    }
+  ],
+  "words": [
+    {
+      "id": "w001",
+      "topicId": "school",
+      "word": "homework",
+      "meaning": "bài tập về nhà",
+      "example": "I finish my homework before dinner."
+    },
+    {
+      "id": "w002",
+      "topicId": "school",
+      "word": "library",
+      "meaning": "thư viện",
+      "example": "We borrow books from the library."
+    },
+    {
+      "id": "w003",
+      "topicId": "school",
+      "word": "subject",
+      "meaning": "môn học",
+      "example": "Science is my favourite subject."
+    },
+    {
+      "id": "w004",
+      "topicId": "school",
+      "word": "timetable",
+      "meaning": "thời khóa biểu",
+      "example": "Check the timetable for tomorrow."
+    },
+    {
+      "id": "w005",
+      "topicId": "school",
+      "word": "classmate",
+      "meaning": "bạn cùng lớp",
+      "example": "My classmate sits next to me."
+    },
+    {
+      "id": "w006",
+      "topicId": "school",
+      "word": "exam",
+      "meaning": "kỳ thi",
+      "example": "The exam starts at nine."
+    },
+    {
+      "id": "w007",
+      "topicId": "school",
+      "word": "ruler",
+      "meaning": "thước kẻ",
+      "example": "Draw a line with a ruler."
+    },
+    {
+      "id": "w008",
+      "topicId": "school",
+      "word": "notebook",
+      "meaning": "quyển vở",
+      "example": "Write the answer in your notebook."
+    },
+    {
+      "id": "w009",
+      "topicId": "school",
+      "word": "break time",
+      "meaning": "giờ ra chơi",
+      "example": "We play football at break time."
+    },
+    {
+      "id": "w010",
+      "topicId": "school",
+      "word": "teacher",
+      "meaning": "giáo viên",
+      "example": "Our teacher explains the lesson again."
+    },
+    {
+      "id": "w011",
+      "topicId": "school",
+      "word": "lesson",
+      "meaning": "bài học",
+      "example": "Today’s lesson is about plants."
+    },
+    {
+      "id": "w012",
+      "topicId": "school",
+      "word": "uniform",
+      "meaning": "đồng phục",
+      "example": "We wear a uniform on Mondays."
+    },
+    {
+      "id": "w013",
+      "topicId": "food",
+      "word": "breakfast",
+      "meaning": "bữa sáng",
+      "example": "I have eggs for breakfast."
+    },
+    {
+      "id": "w014",
+      "topicId": "food",
+      "word": "vegetable",
+      "meaning": "rau củ",
+      "example": "Eat some vegetables every day."
+    },
+    {
+      "id": "w015",
+      "topicId": "food",
+      "word": "noodles",
+      "meaning": "mì",
+      "example": "These noodles are very hot."
+    },
+    {
+      "id": "w016",
+      "topicId": "food",
+      "word": "spicy",
+      "meaning": "cay",
+      "example": "This soup is too spicy for me."
+    },
+    {
+      "id": "w017",
+      "topicId": "food",
+      "word": "recipe",
+      "meaning": "công thức nấu ăn",
+      "example": "Follow the recipe step by step."
+    },
+    {
+      "id": "w018",
+      "topicId": "food",
+      "word": "thirsty",
+      "meaning": "khát nước",
+      "example": "I am thirsty after running."
+    },
+    {
+      "id": "w019",
+      "topicId": "food",
+      "word": "delicious",
+      "meaning": "ngon",
+      "example": "Your cake is delicious."
+    },
+    {
+      "id": "w020",
+      "topicId": "food",
+      "word": "knife",
+      "meaning": "con dao",
+      "example": "Be careful with that knife."
+    },
+    {
+      "id": "w021",
+      "topicId": "food",
+      "word": "bowl",
+      "meaning": "cái bát",
+      "example": "She filled the bowl with rice."
+    },
+    {
+      "id": "w022",
+      "topicId": "food",
+      "word": "order",
+      "meaning": "gọi món",
+      "example": "Are you ready to order?"
+    },
+    {
+      "id": "w023",
+      "topicId": "travel",
+      "word": "airport",
+      "meaning": "sân bay",
+      "example": "The airport is far from the city."
+    },
+    {
+      "id": "w024",
+      "topicId": "travel",
+      "word": "luggage",
+      "meaning": "hành lý",
+      "example": "Please keep your luggage with you."
+    },
+    {
+      "id": "w025",
+      "topicId": "travel",
+      "word": "passport",
+      "meaning": "hộ chiếu",
+      "example": "Show your passport at the gate."
+    },
+    {
+      "id": "w026",
+      "topicId": "travel",
+      "word": "ticket",
+      "meaning": "vé",
+      "example": "I bought a ticket online."
+    },
+    {
+      "id": "w027",
+      "topicId": "travel",
+      "word": "map",
+      "meaning": "bản đồ",
+      "example": "The map shows every station."
+    },
+    {
+      "id": "w028",
+      "topicId": "travel",
+      "word": "delay",
+      "meaning": "sự chậm trễ",
+      "example": "There is a delay of one hour."
+    },
+    {
+      "id": "w029",
+      "topicId": "travel",
+      "word": "abroad",
+      "meaning": "ở nước ngoài",
+      "example": "She wants to study abroad."
+    },
+    {
+      "id": "w030",
+      "topicId": "travel",
+      "word": "luggage tag",
+      "meaning": "thẻ hành lý",
+      "example": "Write your name on the luggage tag."
+    },
+    {
+      "id": "w031",
+      "topicId": "travel",
+      "word": "baggage",
+      "meaning": "hành lý",
+      "example": "Your baggage is too heavy."
+    },
+    {
+      "id": "w032",
+      "topicId": "weather",
+      "word": "sunny",
+      "meaning": "có nắng",
+      "example": "It is sunny this morning."
+    },
+    {
+      "id": "w033",
+      "topicId": "weather",
+      "word": "storm",
+      "meaning": "cơn bão",
+      "example": "The storm closed the roads."
+    },
+    {
+      "id": "w034",
+      "topicId": "school",
+      "word": "  Homework ",
+      "meaning": "bài tập về nhà",
+      "example": "Did you do your homework?"
+    },
+    {
+      "id": "w035",
+      "topicId": "food",
+      "word": "fridge",
+      "meaning": null,
+      "example": "Put the milk in the fridge."
+    },
+    {
+      "id": "w036",
+      "topicId": "food",
+      "word": "",
+      "meaning": "cái thìa",
+      "example": "Use a clean one."
+    },
+    {
+      "id": "w037",
+      "topicId": "animals",
+      "word": "elephant",
+      "meaning": "con voi",
+      "example": "The elephant is drinking water."
+    },
+    {
+      "id": "w038",
+      "topicId": "travel",
+      "word": "journey",
+      "meaning": "   ",
+      "example": "It was a long journey."
+    },
+    {
+      "id": "w003",
+      "topicId": "school",
+      "word": "pencil",
+      "meaning": "bút chì",
+      "example": "My pencil is broken."
+    },
+    {
+      "id": "w040",
+      "topicId": "travel",
+      "word": "hotel",
+      "meaning": "khách sạn"
+    }
+  ]
+}
