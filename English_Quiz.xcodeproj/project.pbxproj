@@ -6,8 +6,19 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		D86A2DAF30D8F66B007C61A2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D86A2D9130D8ED72007C61A2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D86A2D9830D8ED72007C61A2;
+			remoteInfo = English_Quiz;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		D86A2D9930D8ED72007C61A2 /* English_Quiz.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = English_Quiz.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D86A2DAB30D8F66A007C61A2 /* English_QuizTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = English_QuizTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -16,10 +27,22 @@
 			path = English_Quiz;
 			sourceTree = "<group>";
 		};
+		D86A2DAC30D8F66B007C61A2 /* English_QuizTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = English_QuizTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		D86A2D9630D8ED72007C61A2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D86A2DA830D8F66A007C61A2 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -33,6 +56,7 @@
 			isa = PBXGroup;
 			children = (
 				D86A2D9B30D8ED72007C61A2 /* English_Quiz */,
+				D86A2DAC30D8F66B007C61A2 /* English_QuizTests */,
 				D86A2D9A30D8ED72007C61A2 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +65,7 @@
 			isa = PBXGroup;
 			children = (
 				D86A2D9930D8ED72007C61A2 /* English_Quiz.app */,
+				D86A2DAB30D8F66A007C61A2 /* English_QuizTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -70,6 +95,29 @@
 			productReference = D86A2D9930D8ED72007C61A2 /* English_Quiz.app */;
 			productType = "com.apple.product-type.application";
 		};
+		D86A2DAA30D8F66A007C61A2 /* English_QuizTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D86A2DB130D8F66B007C61A2 /* Build configuration list for PBXNativeTarget "English_QuizTests" */;
+			buildPhases = (
+				D86A2DA730D8F66A007C61A2 /* Sources */,
+				D86A2DA830D8F66A007C61A2 /* Frameworks */,
+				D86A2DA930D8F66A007C61A2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D86A2DB030D8F66B007C61A2 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D86A2DAC30D8F66B007C61A2 /* English_QuizTests */,
+			);
+			name = English_QuizTests;
+			packageProductDependencies = (
+			);
+			productName = English_QuizTests;
+			productReference = D86A2DAB30D8F66A007C61A2 /* English_QuizTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -82,6 +130,10 @@
 				TargetAttributes = {
 					D86A2D9830D8ED72007C61A2 = {
 						CreatedOnToolsVersion = 16.4;
+					};
+					D86A2DAA30D8F66A007C61A2 = {
+						CreatedOnToolsVersion = 16.4;
+						TestTargetID = D86A2D9830D8ED72007C61A2;
 					};
 				};
 			};
@@ -100,12 +152,20 @@
 			projectRoot = "";
 			targets = (
 				D86A2D9830D8ED72007C61A2 /* English_Quiz */,
+				D86A2DAA30D8F66A007C61A2 /* English_QuizTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		D86A2D9730D8ED72007C61A2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D86A2DA930D8F66A007C61A2 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -122,7 +182,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		D86A2DA730D8F66A007C61A2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D86A2DB030D8F66B007C61A2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D86A2D9830D8ED72007C61A2 /* English_Quiz */;
+			targetProxy = D86A2DAF30D8F66B007C61A2 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		D86A2DA230D8ED73007C61A2 /* Debug */ = {
@@ -261,6 +336,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -289,6 +365,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -299,6 +376,44 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D86A2DB230D8F66B007C61A2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3GC343R957;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.ninelovely.English-QuizTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/English_Quiz.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/English_Quiz";
+			};
+			name = Debug;
+		};
+		D86A2DB330D8F66B007C61A2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3GC343R957;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.ninelovely.English-QuizTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/English_Quiz.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/English_Quiz";
 			};
 			name = Release;
 		};
@@ -319,6 +434,15 @@
 			buildConfigurations = (
 				D86A2DA530D8ED73007C61A2 /* Debug */,
 				D86A2DA630D8ED73007C61A2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D86A2DB130D8F66B007C61A2 /* Build configuration list for PBXNativeTarget "English_QuizTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D86A2DB230D8F66B007C61A2 /* Debug */,
+				D86A2DB330D8F66B007C61A2 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
