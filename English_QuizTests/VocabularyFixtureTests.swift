@@ -50,5 +50,27 @@ final class VocabularyFixtureTests: XCTestCase {
 
         XCTAssertEqual(payload.topics.count, 5)
         XCTAssertEqual(payload.words.count, 40)
+
+        let topicResult = DataCleaner.cleanTopics(from: payload)
+        let result = DataCleaner.cleanWords(
+            from: payload,
+            validTopics: topicResult.topics
+        )
+
+        XCTAssertEqual(topicResult.topics.count, 5)
+        XCTAssertEqual(result.words.count, 35)
+        let counts = Dictionary(grouping: result.words, by: { $0.topicID })
+            .mapValues { $0.count }
+        XCTAssertEqual(counts, ["school": 13, "food": 10, "travel": 10, "weather": 2])
+
+        let pencil = try XCTUnwrap(result.words.first { $0.text == "pencil" })
+        let subject = try XCTUnwrap(result.words.first { $0.text == "subject" })
+        XCTAssertEqual(pencil.id, "w039")
+        XCTAssertEqual(subject.id, "w003")
+        XCTAssertEqual(Set(result.words.map { $0.id }).count, result.words.count)
+
+        // Same input and order must produce the same repaired IDs.
+        let repeated = DataCleaner.cleanWords(from: payload, validTopics: topicResult.topics)
+        XCTAssertEqual(repeated.words, result.words)
     }
 }

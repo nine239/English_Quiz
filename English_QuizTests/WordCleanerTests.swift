@@ -235,4 +235,230 @@ final class WordCleaningTests: XCTestCase {
             return
         }
     }
+
+    func testReassignsDuplicateIDForDifferentWord() throws {
+        let result = try cleanWords(json: """
+            {
+                "topics": [
+                    {
+                        "id": "school",
+                        "name": "School"
+                    }
+                ],
+                "words": [
+                    {
+                        "id": "w001",
+                        "topicId": "school",
+                        "word": "",
+                        "meaning": "nghĩa"
+                    },
+                    {
+                        "id": "w001",
+                        "topicId": "school",
+                        "word": "homework",
+                        "meaning": "nghĩa"
+                    },
+                    {
+                        "id": "w001",
+                        "topicId": "school",
+                        "word": "pencil",
+                        "meaning": "nghĩa"
+                    }
+                ]
+            }
+            """)
+        XCTAssertEqual(result.words.map { $0.text }, ["homework", "pencil"])
+        XCTAssertEqual(result.words.map { $0.id }, ["w001", "w002"])
+        XCTAssertEqual(result.words.map { $0.sourceIndex }, [1, 2])
+        XCTAssertEqual(result.issues.map { $0.reason }, [
+            .invalidText,
+            .reassignedID(originalID: "w001", newID: "w002")
+        ])
+    }
+
+    func testGeneratedIDsAvoidLaterSourceIDs() throws {
+        let result = try cleanWords(json: """
+            {
+                "topics": [
+                    {
+                        "id": "school",
+                        "name": "School"
+                    }
+                ],
+                "words": [
+                    {
+                        "id": "w001",
+                        "topicId": "school",
+                        "word": "homework",
+                        "meaning": "nghĩa"
+                    },
+                    {
+                        "id": "w001",
+                        "topicId": "school",
+                        "word": "pencil",
+                        "meaning": "nghĩa"
+                    },
+                    {
+                        "id": "w001",
+                        "topicId": "school",
+                        "word": "teacher",
+                        "meaning": "nghĩa"
+                    },
+                    {
+                        "id": "w002",
+                        "topicId": "school",
+                        "word": "library",
+                        "meaning": "nghĩa"
+                    }
+                ]
+            }
+            """)
+        XCTAssertEqual(result.words.map { $0.id }, ["w001", "w003", "w004", "w002"])
+        XCTAssertEqual(Set(result.words.map { $0.id }).count, result.words.count)
+        XCTAssertEqual(result.issues.map { $0.reason }, [
+            .reassignedID(originalID: "w001", newID: "w003"),
+            .reassignedID(originalID: "w001", newID: "w004")
+        ])
+    }
+
+    func testDuplicateContentIsRemovedBeforeIDAllocation() throws {
+        let result = try cleanWords(json: """
+            {
+                "topics": [
+                    {
+                        "id": "school",
+                        "name": "School"
+                    }
+                ],
+                "words": [
+                    {
+                        "id": "w001",
+                        "topicId": "school",
+                        "word": "homework",
+                        "meaning": "bài tập"
+                    },
+                    {
+                        "id": "w001",
+                        "topicId": "school",
+                        "word": " Homework ",
+                        "meaning": " BÀI   TẬP "
+                    },
+                    {
+                        "id": "w001",
+                        "topicId": "school",
+                        "word": "pencil",
+                        "meaning": "bút chì"
+                    }
+                ]
+            }
+            """)
+        XCTAssertEqual(result.words.map { $0.id }, ["w001", "w002"])
+        XCTAssertEqual(result.issues.map { $0.reason }, [
+            .duplicateContent,
+            .reassignedID(originalID: "w001", newID: "w002")
+        ])
+    }
+
+    func testKeepsDifferentWordsWithSameMeaning() throws {
+        let result = try cleanWords(json: """
+            {
+                "topics": [
+                    {
+                        "id": "school",
+                        "name": "School"
+                    }
+                ],
+                "words": [
+                    {
+                        "id": "w001",
+                        "topicId": "school",
+                        "word": "luggage",
+                        "meaning": "hành lý"
+                    },
+                    {
+                        "id": "w002",
+                        "topicId": "school",
+                        "word": "baggage",
+                        "meaning": "hành lý"
+                    }
+                ]
+            }
+            """)
+        XCTAssertEqual(result.words.map { $0.text }, ["luggage", "baggage"])
+        XCTAssertTrue(result.issues.isEmpty)
+    }
+
+    func testDuplicateContentDoesNotConsumeItsSourceID() throws {
+        let result = try cleanWords(json: """
+            {
+                "topics": [
+                    {
+                        "id": "school",
+                        "name": "School"
+                    }
+                ],
+                "words": [
+                    {
+                        "id": "w001",
+                        "topicId": "school",
+                        "word": "homework",
+                        "meaning": "nghĩa"
+                    },
+                    {
+                        "id": "w002",
+                        "topicId": "school",
+                        "word": " Homework ",
+                        "meaning": "nghĩa"
+                    },
+                    {
+                        "id": "w002",
+                        "topicId": "school",
+                        "word": "library",
+                        "meaning": "nghĩa"
+                    }
+                ]
+            }
+            """)
+        XCTAssertEqual(result.words.map { $0.id }, ["w001", "w002"])
+        XCTAssertEqual(result.issues.map { $0.reason }, [.duplicateContent])
+    }
+
+    func testContentKeyIncludesTopicAndMeaning() throws {
+        let result = try cleanWords(json: """
+            {
+                "topics": [
+                    {
+                        "id": "school",
+                        "name": "School"
+                    },
+                    {
+                        "id": "travel",
+                        "name": "Travel"
+                    }
+                ],
+                "words": [
+                    {
+                        "id": "w001",
+                        "topicId": "school",
+                        "word": "book",
+                        "meaning": "quyển sách"
+                    },
+                    {
+                        "id": "w002",
+                        "topicId": "travel",
+                        "word": "book",
+                        "meaning": "quyển sách"
+                    },
+                    {
+                        "id": "w003",
+                        "topicId": "travel",
+                        "word": "book",
+                        "meaning": "đặt chỗ"
+                    }
+                ]
+            }
+            """)
+        XCTAssertEqual(result.words.count, 3)
+        XCTAssertTrue(result.issues.isEmpty)
+    }
 }

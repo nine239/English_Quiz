@@ -109,6 +109,8 @@ struct WordCleaningIssue: Equatable {
         case unknownTopicID(String)
         case invalidText
         case invalidMeaning
+        case reassignedID(originalID: String, newID: String)
+        case duplicateContent
         case decodingFailure(String)
     }
 }
@@ -131,6 +133,18 @@ extension DataCleaner {
 
         var words: [Word] = []
 
+        var seenIDs: Set<String> = []
+        var seenContentKeys: Set<WordContentKey> = []
+
+        // Reserve source IDs before allocating replacements, including later records.
+        var reservedIDs = Set(
+            payload.words
+                .compactMap { $0.id }
+                .map { TextNormalizer.normalize($0) }
+                .filter { !$0.isEmpty }
+        )
+        var nextIDNumber = 1
+
         var issues = payload.wordIssues.map { issue in
             WordCleaningIssue(
                 sourceIndex: issue.sourceIndex,
@@ -142,7 +156,7 @@ extension DataCleaner {
             payload.words,
             payload.wordSourceIndices
         ) {
-            let id = TextNormalizer.normalize(
+            var id = TextNormalizer.normalize(
                 rawWord.id ?? ""
             )
 
@@ -216,6 +230,39 @@ extension DataCleaner {
                 ? nil
                 : normalizedExample
 
+            let contentKey = WordContentKey(
+                topicID: topicID,
+                text: TextNormalizer.comparisonKey(text),
+                meaning: TextNormalizer.comparisonKey(meaning)
+            )
+
+            guard !seenContentKeys.contains(contentKey) else {
+                issues.append(
+                    WordCleaningIssue(
+                        sourceIndex: sourceIndex,
+                        reason: .duplicateContent
+                    )
+                )
+                continue
+            }
+
+            if seenIDs.contains(id) {
+                let originalID = id
+                id = makeUniqueWordID(
+                    reservedIDs: &reservedIDs,
+                    nextNumber: &nextIDNumber
+                )
+                issues.append(
+                    WordCleaningIssue(
+                        sourceIndex: sourceIndex,
+                        reason: .reassignedID(originalID: originalID, newID: id)
+                    )
+                )
+            }
+
+            seenIDs.insert(id)
+            seenContentKeys.insert(contentKey)
+
             words.append(
                 Word(
                     id: id,
@@ -235,4 +282,25 @@ extension DataCleaner {
             }
         )
     }
+
+    private static func makeUniqueWordID(
+        reservedIDs: inout Set<String>,
+        nextNumber: inout Int
+    ) -> String {
+        while true {
+            let candidate = String(format: "w%03d", nextNumber)
+            nextNumber += 1
+
+            if reservedIDs.insert(candidate).inserted {
+                return candidate
+            }
+        }
+    }
+}
+
+
+private struct WordContentKey: Hashable {
+    let topicID: String
+    let text: String
+    let meaning: String
 }
