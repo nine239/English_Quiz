@@ -11,6 +11,42 @@ import Foundation
 struct VocabularyPayload: Decodable {
     let topics: [RawTopic]
     let words: [RawWord]
+    
+    let topicSourceIndices: [Int]
+    let wordSourceIndices: [Int]
+    
+    let topicIssues: [RecordDecodingIssue]
+    let wordIssues: [RecordDecodingIssue]
+    
+    private enum CodingKeys: String, CodingKey {
+        case topics
+        case words
+    }
+    
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(
+            keyedBy: CodingKeys.self
+        )
+        
+        let decodedTopics = try container.decode(
+            LossyDecodableArray<RawTopic>.self,
+            forKey: .topics
+        )
+        
+        let decodedWords = try container.decode(
+            LossyDecodableArray<RawWord>.self,
+            forKey: .words
+        )
+        
+        topics = decodedTopics.elements
+        words = decodedWords.elements
+        
+        topicSourceIndices = decodedTopics.sourceIndices
+        wordSourceIndices = decodedWords.sourceIndices
+        
+        topicIssues = decodedTopics.issues
+        wordIssues = decodedWords.issues
+    }
 }
 
 struct RawTopic: Decodable {

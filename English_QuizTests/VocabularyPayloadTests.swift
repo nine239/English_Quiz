@@ -79,4 +79,102 @@ final class VocabularyPayloadTests: XCTestCase {
             )
         )
     }
+    
+    func testSkipsWordWithWrongFieldType() throws {
+        let json = """
+        {
+            "topics": [],
+            "words": [
+                {
+                    "id": "w001",
+                    "word": "homework",
+                    "meaning": "bài tập về nhà"
+                },
+                {
+                    "id": "w002",
+                    "word": 123,
+                    "meaning": "thư viện"
+                },
+                {
+                    "id": "w003",
+                    "word": "teacher",
+                    "meaning": "giáo viên"
+                }
+            ]
+        }
+        """
+
+        let payload = try JSONDecoder().decode(
+            VocabularyPayload.self,
+            from: Data(json.utf8)
+        )
+
+        XCTAssertEqual(
+            payload.words.map { $0.id },
+            ["w001", "w003"]
+        )
+
+        XCTAssertEqual(payload.wordSourceIndices, [0, 2])
+        XCTAssertEqual(payload.wordIssues.count, 1)
+        XCTAssertEqual(
+            payload.wordIssues.first?.sourceIndex,
+            1
+        )
+    }
+    
+    func testSkipsNonObjectWordRecords() throws {
+        let json = """
+        {
+            "topics": [],
+            "words": [
+                123,
+                null,
+                "invalid",
+                {
+                    "id": "w001",
+                    "word": "homework",
+                    "meaning": "bài tập về nhà"
+                }
+            ]
+        }
+        """
+
+        let payload = try JSONDecoder().decode(
+            VocabularyPayload.self,
+            from: Data(json.utf8)
+        )
+
+        XCTAssertEqual(payload.words.count, 1)
+        XCTAssertEqual(payload.words.first?.id, "w001")
+        XCTAssertEqual(payload.wordSourceIndices, [3])
+
+        XCTAssertEqual(
+            payload.wordIssues.map { $0.sourceIndex },
+            [0, 1, 2]
+        )
+    }
+    
+    func testPreservesNullMeaningForLaterValidation() throws {
+        let json = """
+        {
+            "topics": [],
+            "words": [
+                {
+                    "id": "w001",
+                    "word": "homework",
+                    "meaning": null
+                }
+            ]
+        }
+        """
+
+        let payload = try JSONDecoder().decode(
+            VocabularyPayload.self,
+            from: Data(json.utf8)
+        )
+
+        XCTAssertEqual(payload.words.count, 1)
+        XCTAssertNil(payload.words.first?.meaning)
+        XCTAssertTrue(payload.wordIssues.isEmpty)
+    }
 }
