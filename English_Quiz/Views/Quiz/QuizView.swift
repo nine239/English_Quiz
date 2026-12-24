@@ -11,6 +11,8 @@ import SwiftUI
 struct QuizView: View {
     @State private var viewModel: QuizViewModel
     @Environment(\.dismiss) private var dismiss
+    @State private var reviewViewModel: ReviewScheduleViewModel?
+    @State private var isShowingReview = false
 
     init(viewModel: QuizViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -23,7 +25,11 @@ struct QuizView: View {
                     QuizResultView(
                         correctCount: viewModel.correctCount,
                         totalCount: viewModel.questions.count,
-                        incorrectAnswers: viewModel.incorrectAnswers
+                        incorrectAnswers: viewModel.incorrectAnswers,
+                        onOpenReview: {
+                            reviewViewModel = viewModel.makeReviewScheduleViewModel()
+                            isShowingReview = true
+                        }
                     )
                 } else {
                     quizContent
@@ -45,6 +51,11 @@ struct QuizView: View {
             bottomBar
         }
         .tint(QuizPalette.green)
+        .navigationDestination(isPresented: $isShowingReview) {
+            if let reviewViewModel {
+                ReviewScheduleView(viewModel: reviewViewModel)
+            }
+        }
     }
 
     private var quizContent: some View {
@@ -249,6 +260,15 @@ struct QuizView: View {
             )
             .font(.caption)
             .foregroundStyle(QuizPalette.green)
+
+            if let date = viewModel.nextReviewDate {
+                Label(
+                    "Ôn lại ngày \(date.day)/\(date.month)/\(date.year)",
+                    systemImage: "calendar"
+                )
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(QuizPalette.green)
+            }
         }
         .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -197,4 +197,11 @@ final class TopicListViewModel {
                 "Chưa cập nhật được tiến độ. Vui lòng thử lại."
         }
     }
+    func makeReviewScheduleViewModel() -> ReviewScheduleViewModel? {
+        guard let catalog else { return nil }
+        return ReviewScheduleViewModel(
+            catalog: catalog,
+            progressStore: progressStore
+        )
+    }
 }

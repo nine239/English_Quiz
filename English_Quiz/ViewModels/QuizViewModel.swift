@@ -30,6 +30,7 @@ final class QuizViewModel {
     private(set) var isCompleted = false
     private(set) var errorMessage: String?
 
+    private let catalog: VocabularyCatalog
     private let progressStore: ProgressStore
     private let today: () throws -> LocalDate
 
@@ -71,6 +72,7 @@ final class QuizViewModel {
             generatedQuestions.append(question)
         }
 
+        self.catalog = catalog
         self.topicName = topicName
         self.questions = generatedQuestions
         self.progressByWordID = progressByWordID
@@ -100,6 +102,19 @@ final class QuizViewModel {
 
     var canRetrySaving: Bool {
         pendingAnswer != nil && !isSaving
+    }
+
+    var nextReviewDate: LocalDate? {
+        guard isFeedbackVisible else { return nil }
+        return progressByWordID[currentQuestion.word.id]?.nextDueDate
+    }
+
+    func makeReviewScheduleViewModel() -> ReviewScheduleViewModel {
+        ReviewScheduleViewModel(
+            catalog: catalog,
+            progressStore: progressStore,
+            today: today
+        )
     }
 
     func selectAnswer(_ optionID: String) async {

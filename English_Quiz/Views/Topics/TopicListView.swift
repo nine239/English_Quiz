@@ -15,6 +15,8 @@ struct TopicListView: View {
     @State private var quizViewModel: QuizViewModel?
     @State private var isShowingQuiz = false
     @State private var showQuizError = false
+    @State private var reviewViewModel: ReviewScheduleViewModel?
+    @State private var isShowingReview = false
 
     init(viewModel: TopicListViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -28,6 +30,7 @@ struct TopicListView: View {
 
                     if viewModel.hasContent {
                         summaryCard
+                        reviewScheduleButton
 
                         if viewModel.isFromCache {
                             cacheNotice
@@ -74,6 +77,11 @@ struct TopicListView: View {
                     QuizView(viewModel: quizViewModel)
                 }
             }
+            .navigationDestination(isPresented: $isShowingReview) {
+                if let reviewViewModel {
+                    ReviewScheduleView(viewModel: reviewViewModel)
+                }
+            }
             .onChange(of: isShowingQuiz) { _, showing in
                 if !showing {
                     quizViewModel = nil
@@ -104,6 +112,39 @@ struct TopicListView: View {
             }
         }
         .tint(.studyGreen)
+    }
+
+    private var reviewScheduleButton: some View {
+        Button {
+            if let model = viewModel.makeReviewScheduleViewModel() {
+                reviewViewModel = model
+                isShowingReview = true
+            }
+        } label: {
+            HStack(spacing: 14) {
+                Image(systemName: "calendar.badge.clock")
+                    .font(.title2)
+                    .foregroundStyle(Color.studyGreen)
+                    .frame(width: 48, height: 48)
+                    .background(Color.studyGreen.opacity(0.1), in: RoundedRectangle(cornerRadius: 15))
+                VStack(alignment: .leading, spacing: 5) {
+                    Text("Lịch ôn của bạn")
+                        .font(.headline)
+                        .foregroundStyle(Color.ink)
+                    Text("Tìm lại từ trả lời sai và xem ngày ôn")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.leading)
+                }
+                Spacer(minLength: 4)
+                Image(systemName: "arrow.right")
+                    .foregroundStyle(Color.studyGreen)
+            }
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.white, in: RoundedRectangle(cornerRadius: 23))
+        }
+        .buttonStyle(.plain)
     }
 
     private var header: some View {

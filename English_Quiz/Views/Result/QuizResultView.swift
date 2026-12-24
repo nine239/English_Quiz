@@ -4,6 +4,7 @@ struct QuizResultView: View {
     let correctCount: Int
     let totalCount: Int
     let incorrectAnswers: [AnsweredQuestion]
+    let onOpenReview: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
@@ -52,6 +53,27 @@ struct QuizResultView: View {
                 Color.white,
                 in: RoundedRectangle(cornerRadius: 26)
             )
+
+            Button(action: onOpenReview) {
+                HStack(spacing: 12) {
+                    Image(systemName: "calendar.badge.clock")
+                        .font(.title2)
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text("Xem lịch ôn")
+                            .font(.headline)
+                        Text("Tìm lại từ đã học và ngày ôn tiếp theo")
+                            .font(.subheadline)
+                            .multilineTextAlignment(.leading)
+                    }
+                    Spacer(minLength: 4)
+                    Image(systemName: "arrow.right")
+                }
+                .foregroundStyle(QuizPalette.green)
+                .padding(18)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(QuizPalette.green.opacity(0.08), in: RoundedRectangle(cornerRadius: 20))
+            }
+            .buttonStyle(.plain)
 
             if incorrectAnswers.isEmpty {
                 Label(
