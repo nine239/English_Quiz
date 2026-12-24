@@ -122,4 +122,46 @@ enum QuestionGenerator {
             otherTopics: otherTopics
         )
     }
+    
+    private static func eligibleDistractorPool(
+        for word: Word,
+        in catalog: VocabularyCatalog
+    ) -> DistractorPool? {
+        guard !TextNormalizer.normalize(word.text).isEmpty,
+              !TextNormalizer.normalize(word.meaning).isEmpty else {
+            return nil
+        }
+
+        let pool = distractorPool(
+            for: word,
+            in: catalog
+        )
+
+        guard pool.sameTopic.count + pool.otherTopics.count >= 3 else {
+            return nil
+        }
+
+        return pool
+    }
+    
+    static func canGenerateQuestion(
+        for word: Word,
+        in catalog: VocabularyCatalog
+    ) -> Bool {
+        eligibleDistractorPool(
+            for: word,
+            in: catalog
+        ) != nil
+    }
+    
+    static func quizzableWords(
+        in catalog: VocabularyCatalog
+    ) -> [Word] {
+        catalog.words.filter { word in
+            canGenerateQuestion(
+                for: word,
+                in: catalog
+            )
+        }
+    }
 }

@@ -186,4 +186,84 @@ final class QuestionGenerationTests: XCTestCase {
         }
         XCTAssertGreaterThan(positions.count, 1)
     }
+    
+    func testCanGenerateQuestionWithThreeDistinctDistractors() {
+        let target = word(
+            "w1",
+            "homework",
+            "bài tập về nhà"
+        )
+
+        let data = catalog([
+            target,
+            word("w2", "library", "thư viện"),
+            word("w3", "teacher", "giáo viên"),
+            word("w4", "airport", "sân bay", topic: "travel")
+        ])
+
+        XCTAssertTrue(
+            QuestionGenerator.canGenerateQuestion(
+                for: target,
+                in: data
+            )
+        )
+    }
+    
+    func testCannotGenerateQuestionWithOnlyTwoDistinctDistractors() {
+        let target = word(
+            "w1",
+            "luggage",
+            "hành lý",
+            topic: "travel"
+        )
+
+        let data = catalog([
+            target,
+            word("w2", "baggage", " HÀNH LÝ ", topic: "travel"),
+            word("w3", "airport", "sân bay", topic: "travel"),
+            word("w4", "another word", " SÂN BAY ", topic: "travel"),
+            word("w5", "ticket", "vé", topic: "travel")
+        ])
+
+        XCTAssertFalse(
+            QuestionGenerator.canGenerateQuestion(
+                for: target,
+                in: data
+            )
+        )
+    }
+    
+    func testQuizzableWordsFiltersWithoutChangingOrder() {
+        let firstBook = word(
+            "w1", "book", "quyển sách"
+        )
+
+        let airport = word(
+            "w2", "airport", "sân bay", topic: "travel"
+        )
+
+        let secondBook = word(
+            "w3", "book", "đặt chỗ"
+        )
+
+        let teacher = word(
+            "w4", "teacher", "giáo viên"
+        )
+
+        let data = catalog([
+            firstBook,
+            airport,
+            secondBook,
+            teacher
+        ])
+
+        let result = QuestionGenerator.quizzableWords(
+            in: data
+        )
+
+        XCTAssertEqual(
+            result.map { $0.id },
+            ["w2", "w4"]
+        )
+    }
 }
