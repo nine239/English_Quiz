@@ -207,49 +207,7 @@ Các tình huống nên kiểm tra thủ công:
 - Lịch ôn: tìm từ vừa trả lời sai, kiểm tra ngày hẹn, mở lại ứng dụng và vẫn tìm được.
 - Kiểm tra cuộn, nội dung dài, cỡ chữ lớn và điều hướng trên Simulator màn hình nhỏ.
 
-## Những gì còn thiếu và giới hạn
 
-- Chưa điền tổng số giờ thực tế và link video demo bên dưới.
-- Cần xác nhận lần chạy test iOS Simulator cuối cùng, bản clone sạch và khả năng truy cập repository/video trước khi nộp.
-- Không khôi phục nguyên phiên quiz đang làm dở. Câu đã lưu vẫn còn tiến độ; phiên mới chọn từ theo tiến độ hiện tại.
-- Chỉ hỗ trợ định dạng lưu phiên bản 1. Chưa có chức năng chuyển đổi định dạng hoặc khôi phục/reset trong ứng dụng khi file tiến độ hỏng hay không tương thích; ứng dụng báo lỗi.
-- Chưa có bộ test giao diện tự động. Ứng dụng cố định giao diện sáng, chưa có giao diện tối riêng.
-- Có cập nhật khi trở lại foreground; chưa có thông báo nhắc học, cập nhật lịch ôn chạy nền hoặc đồng bộ đám mây.
-- Kiểm tra dữ liệu dựa trên cấu trúc và chuỗi, không phân tích ngữ nghĩa. Chưa phát hiện được mọi cặp bản dịch mà con người có thể coi là tương đương.
-
-## Thời gian thực hiện
-
-**CẦN ĐIỀN — tổng số giờ thực tế ước tính:** ______ giờ.
-
-Tính cả viết code, học/tìm hiểu, kiểm thử/sửa lỗi, giao diện, tài liệu và chuẩn bị demo. Đây là thời gian chủ động làm bài, không phải số ngày lịch kể từ commit đầu tiên.
-
-## Video demo
-
-**CẦN ĐIỀN — link video 2–3 phút có thể truy cập công khai:**
-
-```text
-DIEN_LINK_VIDEO_DEMO_TAI_DAY
-```
-
-Nội dung gợi ý: danh sách chủ đề; một quiz Weather có câu đúng và câu sai; điểm và lịch ôn; ngắt mạng, mở lại ứng dụng và cho thấy nội dung cache cùng tiến độ đã lưu. Kiểm tra quyền truy cập video bằng cửa sổ trình duyệt riêng tư trước khi nộp.
-
-## Công cụ AI và nguồn tham khảo
-
-**OpenAI ChatGPT / Codex** được sử dụng để phân tích yêu cầu, gợi ý kiến trúc, giải thích Swift và XCTest, tạo/chỉnh sửa code, hỗ trợ sửa lỗi, triển khai giao diện, bổ sung lịch ôn và soạn README. Một số thay đổi được Codex áp dụng trực tiếp vào project. Hỗ trợ AI bao gồm cả phần triển khai và test, không chỉ gợi ý hoàn thành câu lệnh hoặc sửa văn bản.
-
-Nguồn tham khảo trong quá trình phát triển:
-
-- [Đề bài DevWorld](https://devworldvn.com/careers-assignment)
-- [Dữ liệu gốc của bài tập](https://devworldvn.com/assets/data/intern-assignment/words.json)
-- [Apple: kiểm thử trong Xcode](https://developer.apple.com/documentation/xcode/testing)
-- [Apple: XCTest](https://developer.apple.com/documentation/xctest)
-
-File dữ liệu test được lấy từ endpoint của đề bài. Ứng dụng không sử dụng thư viện bên thứ ba khi chạy.
-
-## Trước khi nộp
-
-- [ ] Điền số giờ thực tế.
-- [ ] Thêm link video demo.
-- [ ] Clone repository vào thư mục mới, chạy ứng dụng và test.
-- [ ] Ghi chính xác các lỗi hoặc yêu cầu còn thiếu nếu có.
-- [ ] Mở repository công khai và video bằng cửa sổ riêng tư để kiểm tra quyền truy cập.
+## Số giờ thực tế làm và video demo
+- Số giờ thực tế làm : 14-16h
+- Link video demo : https://drive.google.com/file/d/1Mcl1Raz7qKYFUnONNEM1N6-Mh2csRsPK/view?usp=sharing
