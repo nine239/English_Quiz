@@ -149,4 +149,52 @@ final class TopicListViewModel {
         self.isFromCache = isFromCache
         self.hasContent = true
     }
+    
+    func makeQuizViewModel(
+        topicID: String
+    ) throws -> QuizViewModel {
+        guard let catalog else {
+            throw QuizViewModel.PreparationError.noCatalog
+        }
+
+        // Tính lại khi nhấn để tránh dùng lịch đã cũ.
+        let plan = QuizPlanner.plan(
+            topicID: topicID,
+            catalog: catalog,
+            progressByWordID: progressByWordID,
+            today: try LocalDate(date: Date())
+        )
+
+        guard case .ready(let words) = plan else {
+            throw QuizViewModel.PreparationError.noQuestions
+        }
+
+        let topicName = catalog.topics.first {
+            $0.id == topicID
+        }?.name ?? "Luyện từ vựng"
+
+        return try QuizViewModel(
+            topicName: topicName,
+            words: words,
+            catalog: catalog,
+            progressByWordID: progressByWordID,
+            progressStore: progressStore
+        )
+    }
+
+    func refreshProgress() async {
+        guard !isLoading, let catalog else {
+            return
+        }
+
+        do {
+            try await display(
+                catalog,
+                isFromCache: isFromCache
+            )
+        } catch {
+            errorMessage =
+                "Chưa cập nhật được tiến độ. Vui lòng thử lại."
+        }
+    }
 }

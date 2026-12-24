@@ -11,6 +11,10 @@ import SwiftUI
 struct TopicListView: View {
     @State private var viewModel: TopicListViewModel
     @Environment(\.scenePhase) private var scenePhase
+    
+    @State private var quizViewModel: QuizViewModel?
+    @State private var isShowingQuiz = false
+    @State private var showQuizError = false
 
     init(viewModel: TopicListViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -64,6 +68,31 @@ struct TopicListView: View {
             }
             .refreshable {
                 await viewModel.load()
+            }
+            .navigationDestination(isPresented: $isShowingQuiz) {
+                if let quizViewModel {
+                    QuizView(viewModel: quizViewModel)
+                }
+            }
+            .onChange(of: isShowingQuiz) { _, showing in
+                if !showing {
+                    quizViewModel = nil
+
+                    Task {
+                        await viewModel.refreshProgress()
+                    }
+                }
+            }
+            .alert(
+                "Chưa thể bắt đầu",
+                isPresented: $showQuizError
+            ) {
+                Button("Đóng", role: .cancel) {}
+            } message: {
+                Text(
+                    "Chủ đề chưa có câu hỏi phù hợp lúc này. "
+                    + "Hãy kiểm tra lịch ôn hoặc thử lại."
+                )
             }
             .task {
                 await viewModel.load()
@@ -199,7 +228,30 @@ struct TopicListView: View {
                 )
             } else {
                 ForEach(viewModel.items) { item in
-                    TopicCard(item: item)
+                    if case .ready = item.plan {
+                        Button {
+                            do {
+                                quizViewModel = try viewModel.makeQuizViewModel(
+                                    topicID: item.topic.id
+                                )
+
+                                isShowingQuiz = true
+                            } catch {
+                                showQuizError = true
+
+                                Task {
+                                    await viewModel.refreshProgress()
+                                }
+                            }
+                        } label: {
+                            TopicCard(item: item)
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(viewModel.isLoading)
+                        .accessibilityHint("Bắt đầu học chủ đề này")
+                    } else {
+                        TopicCard(item: item)
+                    }
                 }
             }
         }
@@ -360,19 +412,29 @@ private struct TopicCard: View {
     private var status: some View {
         switch item.plan {
         case .ready(let words):
-            VStack(alignment: .leading, spacing: 6) {
-                Label(
-                    "Sẵn sàng · \(words.count) câu",
-                    systemImage: "checkmark.circle.fill"
-                )
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Color.studyGreen)
+            HStack {
+                VStack(alignment: .leading, spacing: 6) {
+                    Label(
+                        "Bắt đầu · \(words.count) câu",
+                        systemImage: "play.circle.fill"
+                    )
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.studyGreen)
 
-                Text(
-                    "\(item.dueCount) từ đến hạn · \(item.newCount) từ mới"
-                )
-                .font(.caption)
-                .foregroundStyle(.secondary)
+                    Text(
+                        "\(item.dueCount) từ đến hạn"
+                        + " · \(item.newCount) từ mới"
+                    )
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                }
+
+                Spacer(minLength: 8)
+
+                Image(systemName: "arrow.right")
+                    .font(.subheadline.bold())
+                    .foregroundStyle(Color.studyGreen)
+                    .accessibilityHidden(true)
             }
 
         case .waiting(let date):
