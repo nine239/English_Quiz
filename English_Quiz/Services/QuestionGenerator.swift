@@ -12,6 +12,47 @@ struct DistractorPool: Equatable {
 
 enum QuestionGenerator {
 
+    static func generate<R: RandomNumberGenerator>(
+        for word: Word,
+        in catalog: VocabularyCatalog,
+        using generator: inout R
+    ) -> Question? {
+        let correctMeaning = TextNormalizer.normalize(word.meaning)
+        guard !TextNormalizer.normalize(word.text).isEmpty,
+              !correctMeaning.isEmpty else {
+            return nil
+        }
+
+        let pool = distractorPool(for: word, in: catalog)
+        guard pool.sameTopic.count + pool.otherTopics.count >= 3 else {
+            return nil
+        }
+
+        // Choose from the same topic first; only fill missing slots from others.
+        var wrongMeanings = Array(
+            pool.sameTopic.shuffled(using: &generator).prefix(3)
+        )
+        let missingCount = 3 - wrongMeanings.count
+        if missingCount > 0 {
+            wrongMeanings += pool.otherTopics
+                .shuffled(using: &generator)
+                .prefix(missingCount)
+        }
+
+        // Assign IDs before shuffling, so the correct ID remains valid afterward.
+        let options = ([correctMeaning] + wrongMeanings)
+            .enumerated()
+            .map { index, meaning in
+                AnswerOption(id: "option-\(index)", text: meaning)
+            }
+
+        return Question(
+            word: word,
+            options: options.shuffled(using: &generator),
+            correctOptionID: "option-0"
+        )
+    }
+
     static func distractorPool(
         for word: Word,
         in catalog: VocabularyCatalog

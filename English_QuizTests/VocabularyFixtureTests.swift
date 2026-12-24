@@ -72,5 +72,23 @@ final class VocabularyFixtureTests: XCTestCase {
         // Same input and order must produce the same repaired IDs.
         let repeated = DataCleaner.cleanWords(from: payload, validTopics: topicResult.topics)
         XCTAssertEqual(repeated.words, result.words)
+
+        let catalog = VocabularyCatalog(topics: topicResult.topics, words: result.words)
+        var random = TestSeededRandomNumberGenerator(seed: 42)
+        for word in catalog.words {
+            let question = try XCTUnwrap(
+                QuestionGenerator.generate(for: word, in: catalog, using: &random),
+                "Không tạo được câu hỏi cho \(word.text)"
+            )
+            XCTAssertEqual(question.options.count, 4)
+            let keys = question.options.map { TextNormalizer.comparisonKey($0.text) }
+            XCTAssertEqual(Set(keys).count, 4)
+            let correctKey = TextNormalizer.comparisonKey(word.meaning)
+            XCTAssertEqual(keys.filter { $0 == correctKey }.count, 1)
+            let correct = try XCTUnwrap(question.options.first {
+                $0.id == question.correctOptionID
+            })
+            XCTAssertEqual(TextNormalizer.comparisonKey(correct.text), correctKey)
+        }
     }
 }
